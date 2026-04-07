@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mintlify-clone",
+      "runtimeExecutable": "/usr/local/bin/node",
+      "runtimeArgs": [
+        "/Users/matthewbowers/Library/CloudStorage/GoogleDrive-matt@spogossindustries.com/My Drive/IML/Iron Mountain Labz/.claude/worktrees/xenodochial-torvalds/node_modules/next/dist/bin/next",
+        "dev",
+        "/Users/matthewbowers/Library/CloudStorage/GoogleDrive-matt@spogossindustries.com/My Drive/IML/Iron Mountain Labz/.claude/worktrees/xenodochial-torvalds"
+      ],
+      "env": {
+        "PATH": "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+        "NODE_PATH": "/usr/local/lib/node_modules"
+      },
+      "port": 3000
+    }
+  ]
+}

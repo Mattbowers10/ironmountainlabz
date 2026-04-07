@@ -1,0 +1,266 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   Mintlify Design Token Mapping
+   ============================================================ */
+@theme inline {
+  /* Fonts */
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
+  --font-heading: var(--font-sans);
+
+  /* shadcn token aliases */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Mintlify semantic color tokens */
+  --color-background-main: var(--background-main);
+  --color-background-soft: var(--background-soft);
+  --color-background-invert: var(--background-invert);
+  --color-text-main: var(--text-main);
+  --color-text-soft: var(--text-soft);
+  --color-text-sub: var(--text-sub);
+  --color-text-invert: var(--text-invert);
+  --color-brand: var(--brand);
+  --color-brand-light: var(--brand-light);
+  --color-border-soft: var(--border-soft);
+  --color-border-sub: var(--border-sub);
+  --color-border-surface: var(--border-surface);
+  --color-border-solid: var(--border-solid);
+  --color-muted-brand: var(--muted-brand);
+
+  /* Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 2rem;
+  --radius: 0.5rem;
+}
+
+/* ============================================================
+   Light Mode Tokens
+   ============================================================ */
+:root {
+  color-scheme: light;
+
+  /* Mintlify semantic tokens — light */
+  --background-main: #ffffff;
+  --background-soft: #f9fafb;
+  --background-invert: #09090b;
+  --text-main: #09090b;
+  --text-soft: #52525b;
+  --text-sub: #71717a;
+  --text-invert: #ffffff;
+  --brand: #0c8c5e;
+  --brand-light: #d1fae5;
+  --border-soft: rgba(0, 0, 0, 0.06);
+  --border-sub: rgba(0, 0, 0, 0.1);
+  --border-surface: rgba(0, 0, 0, 0.08);
+  --border-solid: #e4e4e7;
+  --muted-brand: rgba(24, 226, 153, 0.1);
+
+  /* shadcn base */
+  --background: #ffffff;
+  --foreground: #09090b;
+  --card: #ffffff;
+  --card-foreground: #09090b;
+  --popover: #ffffff;
+  --popover-foreground: #09090b;
+  --primary: #09090b;
+  --primary-foreground: #fafafa;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+  --destructive: #ef4444;
+  --border: rgba(0, 0, 0, 0.08);
+  --input: rgba(0, 0, 0, 0.08);
+  --ring: #a1a1aa;
+}
+
+/* ============================================================
+   Dark Mode Tokens
+   ============================================================ */
+.dark {
+  color-scheme: dark;
+
+  /* Mintlify semantic tokens — dark */
+  --background-main: #0a0b0d;
+  --background-soft: #111317;
+  --background-invert: #fafafa;
+  --text-main: #fafafa;
+  --text-soft: #a1a1aa;
+  --text-sub: #71717a;
+  --text-invert: #09090b;
+  --brand: #18e299;
+  --brand-light: rgba(24, 226, 153, 0.15);
+  --border-soft: rgba(255, 255, 255, 0.06);
+  --border-sub: rgba(255, 255, 255, 0.1);
+  --border-surface: rgba(255, 255, 255, 0.08);
+  --border-solid: rgba(255, 255, 255, 0.1);
+  --muted-brand: rgba(24, 226, 153, 0.1);
+
+  /* shadcn base */
+  --background: #0a0b0d;
+  --foreground: #fafafa;
+  --card: #111317;
+  --card-foreground: #fafafa;
+  --popover: #111317;
+  --popover-foreground: #fafafa;
+  --primary: #fafafa;
+  --primary-foreground: #18181b;
+  --secondary: #1c1f26;
+  --secondary-foreground: #fafafa;
+  --muted: #1c1f26;
+  --muted-foreground: #a1a1aa;
+  --accent: #1c1f26;
+  --accent-foreground: #fafafa;
+  --destructive: #ef4444;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: #52525b;
+}
+
+/* ============================================================
+   Base Styles
+   ============================================================ */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+  body {
+    background-color: var(--background-main);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  html {
+    font-family: var(--font-sans);
+  }
+}
+
+/* ============================================================
+   Hero Background
+   ============================================================ */
+.bg-image-hero {
+  position: absolute;
+  top: -10rem;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-position: 50% 30%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-image: url(/images/hero-image-light.webp);
+  mask-image: linear-gradient(
+    #000 0%,
+    rgba(0, 0, 0, 0.99) 18.5%,
+    rgba(0, 0, 0, 0.96) 25.5%,
+    rgba(0, 0, 0, 0.9) 31%,
+    rgba(0, 0, 0, 0.82) 36%,
+    rgba(0, 0, 0, 0.7) 41%,
+    rgba(0, 0, 0, 0.56) 46%,
+    rgba(0, 0, 0, 0.4) 51%,
+    rgba(0, 0, 0, 0.25) 56.5%,
+    rgba(0, 0, 0, 0.12) 62%,
+    rgba(0, 0, 0, 0.04) 68%,
+    transparent 100%
+  );
+}
+
+.dark .bg-image-hero {
+  background-image: url(/images/hero-image-dark.webp);
+}
+
+@media (max-width: 768px) {
+  .bg-image-hero {
+    top: -5rem;
+  }
+}
+
+/* ============================================================
+   Utility Classes
+   ============================================================ */
+.text-text-main { color: var(--text-main); }
+.text-text-soft { color: var(--text-soft); }
+.text-text-sub { color: var(--text-sub); }
+.text-text-invert { color: var(--text-invert); }
+.text-brand { color: var(--brand); }
+
+.bg-background-main { background-color: var(--background-main); }
+.bg-background-soft { background-color: var(--background-soft); }
+.bg-background-invert { background-color: var(--background-invert); }
+.bg-brand { background-color: var(--brand); }
+.bg-brand-light { background-color: var(--brand-light); }
+.bg-muted-brand { background-color: var(--muted-brand); }
+
+.border-border-soft { border-color: var(--border-soft); }
+.border-border-sub { border-color: var(--border-sub); }
+.border-border-surface { border-color: var(--border-surface); }
+.border-border-solid { border-color: var(--border-solid); }
+.border-brand { border-color: var(--brand); }
+
+/* ============================================================
+   Keyframe Animations
+   ============================================================ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s cubic-bezier(0, 0, 0.2, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0, 0, 0.2, 1) both;
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
