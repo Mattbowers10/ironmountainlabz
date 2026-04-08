@@ -1,29 +1,25 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRightIcon, FlaskIcon } from "./icons";
 
 export function HeroSection() {
   return (
     <section className="relative isolate overflow-hidden pt-24 md:pt-36 pb-16 md:pb-24">
-      {/* Hero background image */}
+      {/* Hero background video */}
       <div className="absolute inset-0 -z-10" aria-hidden="true">
-        <Image
-          src="/images/hero-bg.png"
-          alt=""
-          fill
-          priority
-          className="object-cover object-center"
-          style={{
-            maskImage:
-              "linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.7) 50%, rgba(0,0,0,0.1) 85%, transparent 100%)",
-          }}
+        <video
+          src="/videos/hero-bg.mp4?v=2"
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover object-center"
         />
-        {/* Dark overlay to ensure text legibility */}
+        {/* Gradient overlay for legibility */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(10,11,13,0.45) 0%, rgba(10,11,13,0.3) 50%, rgba(10,11,13,0.85) 100%)",
+              "linear-gradient(to bottom, rgba(10,11,13,0.35) 0%, rgba(10,11,13,0.25) 40%, rgba(10,11,13,0.8) 85%, var(--background-main) 100%)",
           }}
         />
       </div>
